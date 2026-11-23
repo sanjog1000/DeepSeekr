@@ -1,0 +1,98 @@
+[
+  [
+    "How does the User Datagram Protocol checksum work?",
+    768
+  ],
+  [
+    "How do domain name resolvers use authoritative name servers?",
+    1034
+  ],
+  [
+    "What is the DNS resource record wire format?",
+    1035
+  ],
+  [
+    "How should Internet timestamps represent a time zone offset?",
+    3339
+  ],
+  [
+    "How are relative URI references resolved?",
+    3986
+  ],
+  [
+    "How does SMTP transfer mail between servers?",
+    5321
+  ],
+  [
+    "What is the format of an email message header?",
+    5322
+  ],
+  [
+    "How does the PATCH method modify an HTTP resource?",
+    5789
+  ],
+  [
+    "How does HKDF extract and expand key material?",
+    5869
+  ],
+  [
+    "How do cookies use the Set-Cookie header?",
+    6265
+  ],
+  [
+    "How does a WebSocket opening handshake work?",
+    6455
+  ],
+  [
+    "How does OAuth authorization code grant work?",
+    6749
+  ],
+  [
+    "How does Strict-Transport-Security protect a host?",
+    6797
+  ],
+  [
+    "What are the registered JWT claims?",
+    7519
+  ],
+  [
+    "How does PKCE use a code verifier?",
+    7636
+  ],
+  [
+    "How does IPv6 handle extension headers?",
+    8200
+  ],
+  [
+    "How are JSON strings and numbers represented?",
+    8259
+  ],
+  [
+    "How does TLS 1.3 perform the handshake?",
+    8446
+  ],
+  [
+    "How do QUIC streams support multiplexing?",
+    9000
+  ],
+  [
+    "What do HTTP request methods mean?",
+    9110
+  ],
+  [
+    "How does an HTTP cache determine freshness?",
+    9111
+  ],
+  [
+    "How does HTTP/1.1 chunked transfer coding work?",
+    9112
+  ],
+  [
+    "How does TCP manage a connection state?",
+    9293
+  ],
+  [
+    "How does robots.txt control crawler access?",
+    9309
+  ]
+]

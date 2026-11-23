@@ -1,0 +1,4 @@
+# CPU inference only; the benchmark Parquet reader is not a serving dependency.
+onnxruntime==1.23.2
+tokenizers==0.22.1
+numpy==2.2.6

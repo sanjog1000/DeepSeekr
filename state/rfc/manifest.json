@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "mode": "lexical",
+  "model": "",
+  "documents": 24,
+  "source_sha256": "c2dfcc9d8d4094b6cdfdf58cbd82f5ac66d109447c1a15028448d68626b1e86b",
+  "worker_sha256": "d0bc4f4d78d69f3b63fc7eb688c04b031d8bbb08fc258cb7f18e6ed18ef0bc26",
+  "files": {
+    "metadata.json": "aa68522b07bd9bd3548cb9f4b195ea17f39b36b945e5493cbb630a6c3d217a64",
+    "pagerank.bin": "1a171415700650a6cf9bd9de26e8a778bcad7ef98287cce0d855ba88c9dd7bff",
+    "engine/bm25.bin": "293ad226a4cb8c3deff2d7c2922ea8e81c0948e8347b4a7cb0dd65ff0eb2bbfd",
+    "engine/documents.bin": "750039005329c2bb160d85e01f1e26e10b55ffb0710d7cee3b16a056a3dc4036",
+    "engine/ann/vectors.fp16": "ee3b6f87c6d34d902d79eadafc57029f20aeb77c0b6ae021e52e49f0805ea8ad"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "768": {
+    "url": "https://www.rfc-editor.org/rfc/rfc768.txt",
+    "file": "rfc768.txt",
+    "sha256": "7dc8880e1ecef9c3f9da0db4b876a16e96bfa4f0953cc9d977d414f8f680c2f0"
+  },
+  "1034": {
+    "url": "https://www.rfc-editor.org/rfc/rfc1034.txt",
+    "file": "rfc1034.txt",
+    "sha256": "d6b10a71441df879cc2817d23f2dad120c8a5f87e74eba1e4ed4b743a76a891a"
+  },
+  "1035": {
+    "url": "https://www.rfc-editor.org/rfc/rfc1035.txt",
+    "file": "rfc1035.txt",
+    "sha256": "d14ae809fc9b41bbcae26bb38c937c9515808b944f3252b00de9fe0e95f4fdfb"
+  },
+  "3339": {
+    "url": "https://www.rfc-editor.org/rfc/rfc3339.txt",
+    "file": "rfc3339.txt",
+    "sha256": "9ab2b8864a85dca73a88f49b0927bc7bc85f596926e4fd1890905777924e700a"
+  },
+  "3986": {
+    "url": "https://www.rfc-editor.org/rfc/rfc3986.txt",
+    "file": "rfc3986.txt",
+    "sha256": "3102dae4b68cebe40337730312fcb612297b8928547267e8b3d1ee6002b2d683"
+  },
+  "5321": {
+    "url": "https://www.rfc-editor.org/rfc/rfc5321.txt",
+    "file": "rfc5321.txt",
+    "sha256": "7d560eddff1b213c17d4e1e5f95005728b2f05bc2b3947f0fcc91717c6707634"
+  },
+  "5322": {
+    "url": "https://www.rfc-editor.org/rfc/rfc5322.txt",
+    "file": "rfc5322.txt",
+    "sha256": "cb459acca15a2aa895863eaeff6f1d5b9c4ca15578ae3e3706f757787a385969"
+  },
+  "5789": {
+    "url": "https://www.rfc-editor.org/rfc/rfc5789.txt",
+    "file": "rfc5789.txt",
+    "sha256": "9405262c2f3a33848c6cf1694e5e40222eb27a6858a6d93e70328b444d197e8f"
+  },
+  "5869": {
+    "url": "https://www.rfc-editor.org/rfc/rfc5869.txt",
+    "file": "rfc5869.txt",
+    "sha256": "7a40eb3835b35fc947eb12a2ed614db079d43b26e50dbc537c31fba16397089c"
+  },
+  "6265": {
+    "url": "https://www.rfc-editor.org/rfc/rfc6265.txt",
+    "file": "rfc6265.txt",
+    "sha256": "dc4177094813e85a44a7897b892b76bc09160b3a03aea44f0f511f3a98f91933"
+  },
+  "6455": {
+    "url": "https://www.rfc-editor.org/rfc/rfc6455.txt",
+    "file": "rfc6455.txt",
+    "sha256": "765775326aee0ecca9b04bde3fd1f52932d498e33e34e428bd61b8a24da0fa3b"
+  },
+  "6749": {
+    "url": "https://www.rfc-editor.org/rfc/rfc6749.txt",
+    "file": "rfc6749.txt",
+    "sha256": "f204fc8661d6c92d2ec6e0b54808f961a9ad26e792f57f312d9528335519bd71"
+  },
+  "6797": {
+    "url": "https://www.rfc-editor.org/rfc/rfc6797.txt",
+    "file": "rfc6797.txt",
+    "sha256": "7cefa03f77547532580b7f877b4e6388bb66c20631b624667a0065c14ae3d364"
+  },
+  "7519": {
+    "url": "https://www.rfc-editor.org/rfc/rfc7519.txt",
+    "file": "rfc7519.txt",
+    "sha256": "fecd930e9ccf2276b95c0017c6c4ff5d09352e4bc3c7629946447894e0f97248"
+  },
+  "7636": {
+    "url": "https://www.rfc-editor.org/rfc/rfc7636.txt",
+    "file": "rfc7636.txt",
+    "sha256": "1972e5d81cbaba7066cfd46374207bc2b4546b085ed5dd9b034e79e023e0ca31"
+  },
+  "8200": {
+    "url": "https://www.rfc-editor.org/rfc/rfc8200.txt",
+    "file": "rfc8200.txt",
+    "sha256": "371ae3f133d562db5d6385e6def4ca9914c4f831be228ea7779fd28799c2f490"
+  },
+  "8259": {
+    "url": "https://www.rfc-editor.org/rfc/rfc8259.txt",
+    "file": "rfc8259.txt",
+    "sha256": "61a5378f4255c720beb2a4b4a63b29540147c140f36988bf086291989b4cd2d7"
+  },
+  "8446": {
+    "url": "https://www.rfc-editor.org/rfc/rfc8446.txt",
+    "file": "rfc8446.txt",
+    "sha256": "47871bc8820a2c3b6ea89f061055577058862cf543686b82d10131239702b3bd"
+  },
+  "9000": {
+    "url": "https://www.rfc-editor.org/rfc/rfc9000.txt",
+    "file": "rfc9000.txt",
+    "sha256": "f88aae47f8b18e102024916e975e919201d8dde689cba79b01079eaedd402e22"
+  },
+  "9110": {
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+    "file": "rfc9110.txt",
+    "sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a"
+  },
+  "9111": {
+    "url": "https://www.rfc-editor.org/rfc/rfc9111.txt",
+    "file": "rfc9111.txt",
+    "sha256": "aeb52adb3279d5f23dae34f68af11bd5cef0a0aff7ffcd014c9ca93c5302cf3e"
+  },
+  "9112": {
+    "url": "https://www.rfc-editor.org/rfc/rfc9112.txt",
+    "file": "rfc9112.txt",
+    "sha256": "e4f426bac6206b67fdf9e0da826154f70588db2133a0a86b15cde4ff725d8937"
+  },
+  "9293": {
+    "url": "https://www.rfc-editor.org/rfc/rfc9293.txt",
+    "file": "rfc9293.txt",
+    "sha256": "6d9ac8be4b0286f8c3d337addf442b2eb6a9b14e1366594ea7fbc273f93dc2d9"
+  },
+  "9309": {
+    "url": "https://www.rfc-editor.org/rfc/rfc9309.txt",
+    "file": "rfc9309.txt",
+    "sha256": "f633915daaa15b943cae56545d333bcf3ba4d156599e4555499686d6699fb207"
+  }
+}

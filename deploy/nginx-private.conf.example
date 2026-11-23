@@ -1,0 +1,42 @@
+# OPERATOR TEMPLATE ONLY. Never started automatically. Keep loopback binding
+# until maintained dependencies, firewall, private addressing and TLS are reviewed.
+events { worker_connections 256; }
+http {
+    limit_req_zone $binary_remote_addr zone=clients:1m rate=2r/s;
+    limit_req_zone $remote_user zone=principals:1m rate=2r/s;
+    limit_conn_zone $binary_remote_addr zone=connections:1m;
+    # No URI/query, Authorization, referrer or user agent in access records.
+    log_format safe '$request_id $status $request_time $upstream_response_time';
+    access_log logs/deepseekr-access.log safe;
+    server {
+        listen 127.0.0.1:8443 ssl;
+        server_name localhost;
+        ssl_certificate operator/server.crt;
+        ssl_certificate_key operator/server.key;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        auth_basic "DeepSeekr private";
+        auth_basic_user_file operator/users.htpasswd;
+        client_max_body_size 1k;
+        client_header_timeout 5s;
+        client_body_timeout 5s;
+        send_timeout 10s;
+        keepalive_timeout 10s;
+        large_client_header_buffers 2 8k;
+        limit_req_status 429;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        location / {
+            limit_req zone=clients burst=10 nodelay;
+            limit_req zone=principals burst=10 nodelay;
+            limit_conn connections 8;
+            proxy_pass http://127.0.0.1:8088;
+            proxy_set_header Host localhost;
+            proxy_set_header Origin "";
+            proxy_set_header X-Forwarded-For "";
+            # Basic auth is enforced at the proxy; do not forward credentials.
+            proxy_set_header Authorization "";
+            proxy_connect_timeout 2s;
+            proxy_read_timeout 12s;
+            proxy_send_timeout 5s;
+        }
+    }
+}

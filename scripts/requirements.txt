@@ -1,0 +1,4 @@
+torch>=2.4
+transformers>=4.51
+accelerate>=1.4
+sentencepiece>=0.2
