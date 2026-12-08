@@ -30,11 +30,11 @@ describe('search UX contracts',()=>{
   });
   it('shows the verified mode and explains the server capability without fake controls',async()=>{
     api();render(<App/>);expect(await screen.findByText('Hybrid',{selector:'.mode-tag'})).toBeInTheDocument();
-    await userEvent.click(screen.getByText('Search modes'));expect(screen.getByText(/Changing modes requires server configuration/)).toBeVisible();expect(screen.queryByRole('radio')).toBeNull();
+    await userEvent.click(screen.getByText('Search settings'));expect(screen.getByText(/The connected server sets retrieval mode/)).toBeVisible();expect(screen.queryByRole('radio')).toBeNull();
   });
   it('opens real indexed text on demand and closes it with correct semantics',async()=>{
     const fetcher=api();window.history.replaceState({},'','/search?q=cancer');render(<App/>);
-    const toggle=await screen.findByRole('button',{name:hit.title+' Read indexed text +'});expect(toggle).toHaveAttribute('aria-expanded','false');
+    const toggle=await screen.findByRole('button',{name:'Read indexed text for '+hit.title});expect(toggle).toHaveAttribute('aria-expanded','false');
     expect(fetcher.mock.calls.some(([url])=>url.startsWith('/api/documents'))).toBe(false);
     await userEvent.click(toggle);const reader=await screen.findByRole('region',{name:'Indexed document text'});expect(reader.textContent).toContain('Literal <script> text');expect(reader.querySelector('script')).toBeNull();
     await userEvent.click(toggle);expect(screen.queryByRole('region',{name:'Indexed document text'})).toBeNull();expect(toggle).toHaveAttribute('aria-expanded','false');
@@ -53,6 +53,6 @@ describe('search UX contracts',()=>{
     window.history.replaceState({},'','/search?q=old');render(<App/>);await screen.findByText('Finding relevant documents…');
     fireEvent.change(screen.getByRole('searchbox'),{target:{value:'new'}});fireEvent.submit(screen.getByRole('search'));
     await screen.findByRole('heading',{name:'Results for “new”'});oldResolve({ok:true,json:async()=>payload('old')});
-    await waitFor(()=>expect(screen.getByRole('heading',{name:'Results for “new”'})).toBeInTheDocument());expect(screen.getByText('Keyword',{selector:'.mode-tag'})).toBeInTheDocument();
+    await waitFor(()=>expect(screen.getByRole('heading',{name:'Results for “new”'})).toBeInTheDocument());expect(screen.getByText('Lexical',{selector:'.mode-tag'})).toBeInTheDocument();
   });
 });

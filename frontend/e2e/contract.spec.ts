@@ -27,8 +27,9 @@ test('changed query cancels stale reply without a blank page', async ({page}) =>
   await expect(page.locator('#results-heading')).toHaveText('Results for “new query”');
 });
 
-test('invalid health displays unavailable rather than connecting forever', async ({page}) => {
+test('invalid health reports a service error and disables search', async ({page}) => {
   await page.route('**/api/health',route=>route.fulfill({status:200,contentType:'application/json',body:'{}'}));
   await page.goto('/');
-  await expect(page.locator('.header-note')).toContainText('Index unavailable');
+  await expect(page.locator('.header-note')).toContainText('Service error');
+  await expect(page.getByRole('button', { name: 'Search', exact: true })).toBeDisabled();
 });

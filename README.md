@@ -4,6 +4,12 @@ DeepSeekr is a C++17/CUDA hybrid search engine for indexed document collections.
 
 [CPU benchmarks](#cpu-performance) · [CUDA benchmarks](#cuda-performance) · [High-recall IVF-PQ](#high-recall-ivf-pq) · [Quickstart](#quickstart)
 
+## Search interface
+
+![DeepSeekr search interface](assets/deepseekr-home.png)
+
+*DeepSeekr's local search interface in dark mode.*
+
 ## Performance at a glance
 
 | Experiment | Measured result | Operating point |

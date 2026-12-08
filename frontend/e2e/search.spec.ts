@@ -6,8 +6,8 @@ const cases: [string, number][] = JSON.parse(fs.readFileSync(path.resolve(proces
 
 test('homepage, Enter submission, source links and responsive layout', async ({ page }, info) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /Find your next insight/ })).toBeVisible();
-  await expect(page.getByText('24 documents', { exact: false })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Search your collection/ })).toBeVisible();
+  await expect(page.getByText('24', { exact: true })).toBeVisible();
   await page.getByRole('searchbox').fill('WebSocket handshake');
   await page.getByRole('searchbox').press('Enter');
   await expect(page.locator('li[data-document-id="6455"] a')).toBeVisible();
@@ -15,7 +15,7 @@ test('homepage, Enter submission, source links and responsive layout', async ({ 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: info.outputPath('results.png'), fullPage: true });
   await page.getByRole('link', { name: 'DeepSeekr home' }).click();
-  await expect(page.getByRole('heading', { name: /Find your next insight/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Search your collection/ })).toBeVisible();
   await page.screenshot({ path: info.outputPath('home.png'), fullPage: true });
 });
 
@@ -31,9 +31,11 @@ test('24 real natural-language queries render metadata from the running C++ engi
     await expect(page.locator('.result-list li')).toHaveCount(body.results.length);
     for (const hit of body.results) {
       const row = page.locator(`li[data-document-id="${hit.id}"]`);
-      await expect(row.locator('h2 a')).toHaveText(`${hit.title} ↗`);
+      await expect(row.locator('h2 a')).toHaveText(hit.title);
       await expect(row.locator('h2 a')).toHaveAttribute('href', hit.url);
       await expect(row.locator('.snippet')).toHaveText(hit.snippet);
+      await row.getByRole('button', { name: /Retrieval score/ }).click();
+      await expect(row.getByLabel('Full retrieval score', {exact:true})).toHaveValue(String(hit.score));
     }
     measurements.push({ query, browser_navigation_to_render_ms: Date.now()-begin, api: body.timing });
   }
@@ -66,4 +68,17 @@ test('keyboard access, plain query rendering and visible API errors', async ({ p
   await page.getByRole('searchbox').fill('the and'); await page.getByRole('searchbox').press('Enter');
   await expect(page.getByRole('alert')).toContainText('searchable word');
   await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
+});
+
+test('page size is applied through the real gateway and restored on reload', async ({ page }) => {
+  await page.goto('/search?q=protocol');
+  await expect(page.locator('.result-list li')).toHaveCount(10);
+  await page.getByText('Search settings').click();
+  const request = page.waitForRequest(req => new URL(req.url()).searchParams.get('limit') === '5');
+  await page.getByRole('combobox', { name: 'Results per page' }).selectOption('5');
+  await request;
+  await expect(page.locator('.result-list li')).toHaveCount(5);
+  await expect(page).toHaveURL(/page=1&limit=5/);
+  await page.reload();
+  await expect(page.locator('.result-list li')).toHaveCount(5);
 });

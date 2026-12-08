@@ -26,8 +26,8 @@ function mockAPI(options: { empty?: boolean; error?: boolean; pending?: boolean;
 describe('DeepSeekr interface', () => {
   it('renders the homepage and real API collection count', async () => {
     mockAPI(); render(<App/>);
-    expect(screen.getByRole('heading', { name: /Find your next insight/ })).toBeInTheDocument();
-    expect(await screen.findByText(/24 documents/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Search your collection/ })).toBeInTheDocument();
+    expect(await screen.findByText('24', { exact: true })).toBeInTheDocument();
     expect(screen.getByRole('searchbox')).toHaveAccessibleName('Search indexed documents');
   });
   it('submits with Enter and renders source metadata', async () => {
